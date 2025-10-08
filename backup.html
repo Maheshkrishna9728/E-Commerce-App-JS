@@ -1,0 +1,2661 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Tailwind CSS -->
+  <link href="./output.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  
+  <title>Website with Newsletter Popup</title>
+</head>
+<body class="overflow-x-hidden">
+
+  <!-- =========================
+       MAIN SECTION (Header + Banner)
+       ========================= -->
+  <section>
+    <!-- Top Banner / Promo -->
+    <div class="bg-blue-600 text-white text-[11px] text-center p-2 sm:p-5 sm:py-3.5 sm:text-[12px] md:text-[15px] md:px-6">
+      <p class="sm:px-5">
+        SUMMER SALE FOR ALL SWIM SUITS AND FREE EXPRESS INTERNATIONAL DELIVERY - OFF 50%! 
+        <a href="./" class="font-bold pl-1.5">SHOP NOW</a>
+      </p>
+    </div>
+
+    <!-- Header / Navigation -->
+  <header class="shadow-lg">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-4 py-2 sm:py-3.5">
+      
+      <!-- Hamburger Menu (Mobile Only) -->
+      <div class="md:hidden">
+        <i id="Hamburger" class="fa-solid fa-bars text-xl cursor-pointer"></i>
+      </div>
+
+      <!-- Logo -->
+      <div class="font-extrabold text-xl">LOGO</div>
+
+      <!-- Navigation Menu -->
+      <nav id="Menu" class="fixed top-0 left-0 h-full w-68 bg-white transform -translate-x-full transition-transform duration-300 
+      md:static md:flex md:translate-x-0 md:gap-7 md:h-auto md:w-auto md:bg-transparent z-[999]">
+        <!-- Close Button for Mobile Menu -->
+        <div class="flex justify-end p-4 md:hidden">
+          <i id="CloseMenu" class="fa-solid fa-xmark text-xl cursor-pointer"></i>
+        </div>
+        <!-- Menu Links -->
+        <a href="index.html" class="block p-4 hover:text-blue-600 hover:underline">HOME</a>
+        <a href="#" class="block p-4 hover:text-blue-600 hover:underline">SHOP</a>
+        <a href="#" class="block p-4 hover:text-blue-600 hover:underline">BLOG</a>
+        <a href="#" class="block p-4 hover:text-blue-600 hover:underline">CONTACT</a>
+      </nav>
+
+      <!-- Icons -->
+      <div class="flex gap-7">
+        <a href="./user.html"><i class="fa-solid fa-user cursor-pointer text-xl"></i></a>
+        <i class="fa-solid fa-magnifying-glass cursor-pointer text-xl"></i>
+        <i class="fa-solid fa-heart cursor-pointer text-xl"></i>
+        <i class="fa-solid fa-cart-shopping cursor-pointer text-xl"></i>
+      </div>
+
+    </div>
+  </header>
+
+
+  </section>
+
+
+<!-- =========================
+     NEWSLETTER POPUP OVERLAY (responsive, image always visible)
+     ========================= -->
+<!----yikkada popuppp-->
+
+<div id="popup" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4 ">
+  <div class=" relative bg-white w-full max-w-3xl mx-auto shadow-xl flex sm:flex-row overflow-hidden rounded-lg">
+    <!-- Close Button (visible & accessible) -->
+    <button type="button" id="closeBtn"
+      class="absolute top-0 right-3  sm:top-0 sm:right-4 text-gray-600 hover:text-gray-800 text-2xl sm:text-4xl z-50 cursor-pointer"
+      aria-label="Close newsletter popup">&times;</button>
+
+    <!-- Left: Image  ------->
+    <div class="hidden  sm:block sm:w-1/2">
+      <img src="./imgs/popup.png" alt="Newsletter Popup" class="h-full w-full object-cover">
+    </div>
+
+    <!-- Right: Content -->
+    <div class="w-full sm:w-1/2 p-4 sm:p-8 flex flex-col justify-center">
+      <h2 class="font-bold text-xl sm:text-3xl leading-8 text-center mb-2">NEWSLETTER</h2>
+      <p class="text-center text-neutral-500 mb-6 mx-auto text-sm sm:text-base">
+        Sign up to our newsletter and get exclusive deals you won’t find anywhere else!
+      </p>
+
+      <div class="flex flex-col gap-3">
+        <input type="email" id="email"
+          class="border border-neutral-400 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+          placeholder="Enter Email Address Here" required>
+        <button id="SUBSCRIBE" class="bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition font-medium cursor-pointer">
+          SUBSCRIBE
+        </button>
+      </div>
+
+      <div class="mt-4 flex items-center justify-center">
+        <input type="checkbox" id="dontShow" class="h-4 w-4 text-blue-600" />
+        <label for="dontShow" class="ml-2 text-sm text-gray-600">Don't show this popup again</label>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!----carousel (slider)---------------------->
+<div class="relative overflow-hidden">
+  <div id="slides" class="relative w-full h-[90vh] overflow-hidden">
+    <img src="imgs/slider1.jpg" class="w-full h-full object-cover">
+    <img src="imgs/slider2.jpg" class="w-full h-full object-cover">
+    <img src="imgs/slider3.jpg" class="w-full h-full object-cover">
+
+      <!-- ✅ Text Overlay -->
+  <div class="absolute inset-0 flex items-center">
+    <div class="max-w-7xl mx-auto px-4 w-full">
+      <!-- Left aligned under logo -->
+      <h2 class="text-black text-lg sm:text-2xl md:text-3xl font-semibold tracking-widest">SUMMER 2022</h2>
+      <h1 class="text-black text-2xl sm:text-4xl md:text-6xl font-bold mt-2">Save up to 70%</h1>
+      <button class="mt-5 bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700 w-fit">
+        Explore
+      </button>
+    </div>
+  </div>
+
+  </div>
+
+  <!-- Prev Button -->
+  <button id="prev" class="absolute top-1/2 -translate-y-1/2 left-5 w-15 h-15 bg-white/50 
+  rounded-full flex justify-center items-center cursor-pointer">
+    <!-- <i class="fa-solid fa-arrow-left text-gray-600"></i> -->
+    <i class="fa-solid fa-chevron-left  text-gray-600"></i>
+  </button>
+
+  <!-- Next Button -->
+  <button id="next" class="absolute top-1/2 -translate-y-1/2 right-5 w-15 h-15 bg-white/50
+   rounded-full flex justify-center items-center cursor-pointer">
+    <!-- <i class="fa-solid fa-arrow-right text-gray-500"></i> -->
+     <i class="fa-solid fa-chevron-right  text-gray-600"></i>
+  </button>
+</div>
+
+
+<section class="mt-10">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex flex-col items-center gap-2 pb-2">
+      <h1 class="font-bold text-xl">All Categories</h1>
+      <p>Summer Collection New Modern Design</p>
+    </div>
+
+    <div class="grid grid-cols-3 lg:grid-cols-6 gap-4">
+      
+      <div  class="bg-gray-100 flex flex-col items-center p-4 shadow-md cursor-pointer">
+          <img src="./imgs/categories1.png" alt="" class="transition duration-300 ease-in-out transform hover:scale-105">
+          <span class="text-sm text-center font-semibold mt-2">SmartPhone</span>
+      </div>
+
+      <div class="bg-gray-100 flex flex-col items-center p-4 shadow-md cursor-pointer">
+          <img src="./imgs/categories2.png" alt="" class="transition duration-300 ease-in-out transform hover:scale-105">
+          <span class="text-sm text-center font-semibold mt-2">Watches</span>
+      </div>
+      
+      <div class="bg-gray-100 flex flex-col items-center p-4 shadow-md cursor-pointer">
+          <img src="./imgs/categories3.png" alt="" class="transition duration-300 ease-in-out transform hover:scale-105">
+          <span class="text-sm text-center font-semibold mt-2">Electronics</span>
+      </div>
+      
+      <div class="bg-gray-100 flex flex-col items-center p-4 shadow-md cursor-pointer">
+          <img src="./imgs/categories4.png" alt="" class="transition duration-300 ease-in-out transform hover:scale-105">
+          <span class="text-sm text-center font-semibold mt-2">Furniture</span>
+      </div>
+      
+      <div class="bg-gray-100 flex flex-col items-center p-4 shadow-md cursor-pointer">
+          <img src="./imgs/categories5.png" alt="" class="transition duration-300 ease-in-out transform hover:scale-105">
+          <span class="text-sm text-center font-semibold mt-2">Collections</span>
+      </div>
+      
+      <div class="bg-gray-100 flex flex-col items-center p-4 shadow-md cursor-pointer">
+          <img src="./imgs/categories6.png" alt="" class="transition duration-300 ease-in-out transform hover:scale-105">
+          <span class="text-sm text-center font-semibold mt-2">Fashion</span>
+      </div>
+
+    </div>
+  </div>
+  </section>
+
+
+
+
+<!--------------------------Featured Products Carousel---------------->
+<section class="px-5 py-10">
+  <div class="max-w-7xl mx-auto">
+    <div class="w-full flex flex-col justify-center items-center gap-2 mb-10">
+      <h1 class="font-bold text-xl">Featured Products</h1>
+      <p>Summer Collection New Modern Design</p>
+    </div>
+
+    <div class="relative w-full overflow-hidden">
+      <div id="carousel" class="flex transition-transform duration-500">
+
+        <div class="min-w-full shadow-md sm:min-w-1/2 md:min-w-1/3 lg:min-w-1/4 p-2">
+          <div class="relative  group overflow-hidden cursor-pointer">
+            <div class="relative">
+              <img
+                src="./imgs/1g.png"
+                class="w-full h-full object-cover transition-opacity duration-500 group-hover:opacity-0"
+                alt="Ridley High Waist Front"
+              />
+
+              <img
+                src="./imgs/1g2.png"
+                class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                alt="Ridley High Waist Back"
+              />
+
+              <div
+                class="absolute top-3 right-3 w-12 h-12 flex items-center justify-center rounded-full bg-white text-orange-600 font-bold text-sm transition-colors duration-500 group-hover:bg-orange-600 group-hover:text-white"
+              >
+                33%
+              </div>
+
+              <div
+                class="absolute inset-0 flex flex-col items-start justify-start pb-4 opacity-0 translate-y-3 transition-all duration-500 group-hover:opacity-100 group-hover:translate-x-5 pointer-events-none group-hover:pointer-events-auto z-20"
+              >
+                <div class="flex flex-col gap-2 bg-transparent rounded-full p-2">
+                  <button
+                    aria-label="Add to cart"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M6 6h15l-1.4 7.2a2 2 0 0 1-2 1.6H9.4a2 2 0 0 1-2-1.6L5 3H2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="10" cy="20" r="1" />
+                      <circle cx="18" cy="20" r="1" />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Add to wishlist"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M20.8 8.6a5 5 0 0 0-7.1 0L12 10.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-4.1z"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Quick view"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Share"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M16 6l-4-4-4 4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M12 2v14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="p-3 flex flex-col items-center text-center">
+              <h3 class="font-bold text-gray-800 text-base mb-1">
+                Ridley High Waist
+              </h3>
+              <div class="flex text-yellow-500 mb-2">
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current text-gray-300"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+              </div>
+              <div class="text-lg font-bold">
+                <span class="text-red-600">$208.00</span>
+                <span class="text-gray-400 line-through font-normal text-sm"
+                  >$265.00</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="min-w-full shadow-md sm:min-w-1/2 md:min-w-1/3 lg:min-w-1/4 p-2">
+          <div class="relative  group overflow-hidden cursor-pointer">
+            <div class="relative">
+              <img
+                src="./imgs/2b.png"
+                class="w-full h-full object-cover transition-opacity duration-500 group-hover:opacity-0"
+                alt="Blush Beanie Front"
+              />
+
+              <img
+                src="./imgs/2b2.png"
+                class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                alt="Blush Beanie Back"
+              />
+
+              <div
+                class="absolute top-3 right-3 w-12 h-12 flex items-center justify-center rounded-full bg-white text-orange-600 font-bold text-sm transition-colors duration-500 group-hover:bg-orange-600 group-hover:text-white"
+              >
+                90%
+              </div>
+
+              <div
+                class="absolute inset-0 flex flex-col items-start justify-start pb-4 opacity-0 translate-y-3 transition-all duration-500 group-hover:opacity-100 group-hover:translate-x-5 pointer-events-none group-hover:pointer-events-auto z-20"
+              >
+                <div class="flex flex-col gap-2 bg-transparent rounded-full p-2">
+                  <button
+                    aria-label="Add to cart"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M6 6h15l-1.4 7.2a2 2 0 0 1-2 1.6H9.4a2 2 0 0 1-2-1.6L5 3H2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="10" cy="20" r="1" />
+                      <circle cx="18" cy="20" r="1" />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Add to wishlist"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M20.8 8.6a5 5 0 0 0-7.1 0L12 10.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-4.1z"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Quick view"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Share"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M16 6l-4-4-4 4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M12 2v14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="p-3 flex flex-col items-center text-center">
+              <h3 class="font-bold text-gray-800 text-base mb-1">
+                Blush Beanie
+              </h3>
+              <div class="flex text-yellow-500 mb-2">
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current text-gray-300"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+              </div>
+              <div class="text-lg font-bold">
+                <span class="text-red-600">$67.00</span>
+                <span class="text-gray-400 line-through font-normal text-sm"
+                  >$105.00</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="min-w-full shadow-md sm:min-w-1/2 md:min-w-1/3 lg:min-w-1/4 p-2">
+          <div class="relative  group overflow-hidden cursor-pointer">
+            <div class="relative">
+              <img
+                src="./imgs/3g.png"
+                class="w-full h-full object-cover transition-opacity duration-500 group-hover:opacity-0"
+                alt="Mercury Tee Front"
+              />
+
+              <img
+                src="./imgs/3g2.png"
+                class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                alt="Mercury Tee Back"
+              />
+
+              <div
+                class="absolute top-3 right-3 w-12 h-12 flex items-center justify-center rounded-full bg-white text-orange-600 font-bold text-sm transition-colors duration-500 group-hover:bg-orange-600 group-hover:text-white"
+              >
+                40%
+              </div>
+
+              <div
+                class="absolute inset-0 flex flex-col items-start justify-start pb-4 opacity-0 translate-y-3 transition-all duration-500 group-hover:opacity-100 group-hover:translate-x-5 pointer-events-none group-hover:pointer-events-auto z-20"
+              >
+                <div class="flex flex-col gap-2 bg-transparent rounded-full p-2">
+                  <button
+                    aria-label="Add to cart"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M6 6h15l-1.4 7.2a2 2 0 0 1-2 1.6H9.4a2 2 0 0 1-2-1.6L5 3H2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="10" cy="20" r="1" />
+                      <circle cx="18" cy="20" r="1" />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Add to wishlist"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M20.8 8.6a5 5 0 0 0-7.1 0L12 10.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-4.1z"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Quick view"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Share"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M16 6l-4-4-4 4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M12 2v14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="p-3 flex flex-col items-center text-center">
+              <h3 class="font-bold text-gray-800 text-base mb-1">
+                Mercury Tee
+              </h3>
+              <div class="flex text-yellow-500 mb-2">
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current text-gray-300"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+              </div>
+              <div class="text-lg font-bold">
+                <span class="text-red-600">$48.00</span>
+                <span class="text-gray-400 line-through font-normal text-sm"
+                  >$55.00</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="min-w-full shadow-md sm:min-w-1/2 md:min-w-1/3 lg:min-w-1/4 p-2">
+          <div class="relative  group overflow-hidden cursor-pointer">
+            <div class="relative">
+              <img
+                src="./imgs/4g.png"
+                class="w-full h-full object-cover transition-opacity duration-500 group-hover:opacity-0"
+                alt="La Bohème Rose Gold Front"
+              />
+
+              <img
+                src="./imgs/4g2.png"
+                class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                alt="La Bohème Rose Gold Back"
+              />
+
+              <div
+                class="absolute top-3 right-3 w-12 h-12 flex items-center justify-center rounded-full bg-white text-orange-600 font-bold text-sm transition-colors duration-500 group-hover:bg-orange-600 group-hover:text-white"
+              >
+                40%
+              </div>
+
+              <div
+                class="absolute inset-0 flex flex-col items-start justify-start pb-4 opacity-0 translate-y-3 transition-all duration-500 group-hover:opacity-100 group-hover:translate-x-5 pointer-events-none group-hover:pointer-events-auto z-20"
+              >
+                <div class="flex flex-col gap-2 bg-transparent rounded-full p-2">
+                  <button
+                    aria-label="Add to cart"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M6 6h15l-1.4 7.2a2 2 0 0 1-2 1.6H9.4a2 2 0 0 1-2-1.6L5 3H2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="10" cy="20" r="1" />
+                      <circle cx="18" cy="20" r="1" />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Add to wishlist"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M20.8 8.6a5 5 0 0 0-7.1 0L12 10.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-4.1z"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Quick view"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Share"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M16 6l-4-4-4 4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M12 2v14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="p-3 flex flex-col items-center text-center">
+              <h3 class="font-bold text-gray-800 text-base mb-1">
+                La Bohème Rose Gold
+              </h3>
+              <div class="flex text-yellow-500 mb-2">
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current text-gray-300"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+              </div>
+              <div class="text-lg font-bold">
+                <span class="text-red-600">$48.00</span>
+                <span class="text-gray-400 line-through font-normal text-sm"
+                  >$78.00</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="min-w-full shadow-md  sm:min-w-1/2 md:min-w-1/3 lg:min-w-1/4 p-2">
+          <div class="relative  group overflow-hidden cursor-pointer">
+            <div class="relative">
+              <img
+                src="./imgs/5b.png"
+                class="w-full h-full object-cover transition-opacity duration-500 group-hover:opacity-0"
+                alt="Generic Roadside Front"
+              />
+
+              <img
+                src="./imgs/5b2.png"
+                class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                alt="Generic Roadside Back"
+              />
+
+              <div
+                class="absolute top-3 right-3 w-12 h-12 flex items-center justify-center rounded-full bg-white text-orange-600 font-bold text-sm transition-colors duration-500 group-hover:bg-orange-600 group-hover:text-white"
+              >
+                33%
+              </div>
+
+              <div
+                class="absolute inset-0 flex flex-col items-start justify-start pb-4 opacity-0 translate-y-3 transition-all duration-500 group-hover:opacity-100 group-hover:translate-x-5 pointer-events-none group-hover:pointer-events-auto z-20"
+              >
+                <div class="flex flex-col gap-2 bg-transparent rounded-full p-2">
+                  <button
+                    aria-label="Add to cart"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M6 6h15l-1.4 7.2a2 2 0 0 1-2 1.6H9.4a2 2 0 0 1-2-1.6L5 3H2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="10" cy="20" r="1" />
+                      <circle cx="18" cy="20" r="1" />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Add to wishlist"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M20.8 8.6a5 5 0 0 0-7.1 0L12 10.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-4.1z"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Quick view"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Share"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M16 6l-4-4-4 4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M12 2v14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="p-3 flex flex-col items-center text-center">
+              <h3 class="font-bold text-gray-800 text-base mb-1">
+                Generic Roadside
+              </h3>
+              <div class="flex text-yellow-500 mb-2">
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+              </div>
+              <div class="text-lg font-bold">
+                <span class="text-red-600">$50.00</span>
+                <span class="text-gray-400 line-through font-normal text-sm"
+                  >$75.00</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button
+        id="prevs"
+        aria-label="Previous slide"
+        class="absolute top-1/2 left-2 -translate-y-1/2 bg-white/50 text-gray-400 rounded-full w-10 h-10 flex items-center justify-center shadow hover:bg-gray-200 transition-opacity disabled:opacity-50 cursor-pointer"
+      >
+        &#10094;
+      </button>
+
+      <button
+        id="nexts"
+        aria-label="Next slide"
+        class="absolute top-1/2 right-2 -translate-y-1/2 bg-white/50 text-gray-400 rounded-full w-10 h-10 flex items-center justify-center shadow hover:bg-gray-200 transition-opacity disabled:opacity-50 cursor-pointer"
+      >
+        &#10095;
+      </button>
+    </div>
+  </div>
+</section>
+
+<!--------------------------Responsive Carousel---------------->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const carousel = document.getElementById('carousel');
+    const prevButton = document.getElementById('prevs');
+    const nextButton = document.getElementById('nexts');
+    const slides = carousel.querySelectorAll('div[class*="min-w-"]');
+    const totalSlides = slides.length;
+    
+    // Auto-slide interval in milliseconds (e.g., 3000ms = 3 seconds)
+    const AUTO_SLIDE_INTERVAL = 4000; 
+
+    let currentIndex = 0; // Current index of the visible set of slides
+    let slidesPerView = 1; // Default for mobile
+    let autoSlideTimer; // Variable to hold the interval timer
+
+    // Function to calculate how many slides are visible based on screen size
+    function calculateSlidesPerView() {
+      const width = window.innerWidth;
+      if (width >= 1024) {
+        return 4; // lg:min-w-1/4
+      } else if (width >= 768) {
+        return 3; // md:min-w-1/3
+      } else if (width >= 640) {
+        return 2; // sm:min-w-1/2
+      } else {
+        return 1; // min-w-full
+      }
+    }
+
+    // Function to update the carousel position with wrapping logic
+    function updateCarousel() {
+      slidesPerView = calculateSlidesPerView();
+      
+      // Calculate the total number of scrollable 'pages' or steps
+      const maxScrollableIndex = Math.max(0, totalSlides - slidesPerView);
+      
+      // Handle loop:
+      if (currentIndex > maxScrollableIndex) {
+        currentIndex = 0; // Wrap to the first item
+      } 
+      if (currentIndex < 0) {
+        currentIndex = maxScrollableIndex; // Wrap to the last possible item
+      }
+
+      // Calculate the percentage to shift the carousel
+      const slideWidthPercentage = 100 / slidesPerView;
+      const offset = currentIndex * slideWidthPercentage;
+      
+      carousel.style.transform = `translateX(-${offset}%)`;
+      
+      // Ensure buttons are not disabled for a looping carousel
+      prevButton.disabled = false;
+      nextButton.disabled = false;
+    }
+
+    // Function to start the automatic sliding
+    function startAutoSlide() {
+      // Clear any existing timer before starting a new one
+      clearInterval(autoSlideTimer); 
+      
+      autoSlideTimer = setInterval(() => {
+        // Increment the index and update the carousel
+        currentIndex += 1;
+        updateCarousel();
+      }, AUTO_SLIDE_INTERVAL);
+    }
+
+    // Function to stop the automatic sliding (e.g., when a user interacts)
+    function stopAutoSlide() {
+      clearInterval(autoSlideTimer);
+    }
+    
+    // --- Event Listeners and Initialization ---
+
+    // Manual navigation logic
+    prevButton.addEventListener('click', () => {
+      stopAutoSlide(); // Stop auto-slide on user interaction
+      currentIndex -= 1;
+      updateCarousel();
+      startAutoSlide(); // Restart auto-slide after a short delay (optional)
+    });
+
+    nextButton.addEventListener('click', () => {
+      stopAutoSlide(); // Stop auto-slide on user interaction
+      currentIndex += 1;
+      updateCarousel();
+      startAutoSlide(); // Restart auto-slide after a short delay (optional)
+    });
+    
+    // Optional: Stop sliding when the mouse is over the carousel
+    carousel.closest('.relative.w-full.overflow-hidden').addEventListener('mouseenter', stopAutoSlide);
+    carousel.closest('.relative.w-full.overflow-hidden').addEventListener('mouseleave', startAutoSlide);
+
+
+    // Handle window resize to re-calculate and re-position
+    window.addEventListener('resize', () => {
+        stopAutoSlide(); // Stop before adjusting
+        currentIndex = 0; 
+        updateCarousel();
+        startAutoSlide(); // Restart after adjusting
+    });
+
+    // Initial load calls
+    updateCarousel();
+    startAutoSlide(); // Start the carousel animation
+  });
+</script>
+
+
+<!-------------------Fashion Month Ready in Capital--------------------------->
+<section class="px-5 py-10 pb-0">
+  <div class="max-w-7xl mx-auto flex flex-col gap-6">
+
+    <!-- Row 1 -->
+    <div class="flex flex-col lg:flex-row lg:space-x-6">
+      
+      <!-- Card 1 -->
+      <div class="relative h-80 overflow-hidden w-full lg:flex-1 mb-6 lg:mb-0">
+        <img src="./imgs/banner1.png" alt="Fashion Banner" class="w-full h-full object-cover">
+        <div class="absolute inset-0 flex flex-col justify-center items-start px-6 sm:px-10 text-left">
+          <h2 class="text-xl sm:text-2xl font-bold text-white mb-4">
+            Fashion Month <br> Ready in Capital <br> Shop
+          </h2>
+          <p class="text-white text-sm mb-6">
+            Lorem ipsum dolor sit amet consectetur adipiscing elit dolor
+          </p>
+          <button class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-white transition-all duration-300 hover:text-blue-600 cursor-pointer">
+            View All →
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="relative h-80 overflow-hidden w-full lg:flex-1">
+        <img src="./imgs/banner2.png" alt="Fashion Banner" class="w-full h-full object-cover">
+        <div class="absolute inset-0 flex flex-col justify-center items-start px-6 sm:px-10 text-left">
+          <h2 class="text-xl sm:text-2xl font-bold text-white mb-4">
+            Fashion Month <br> Ready in Capital <br> Shop
+          </h2>
+          <p class="text-white text-sm mb-6">
+            Lorem ipsum dolor sit amet consectetur adipiscing elit dolor
+          </p>
+          <button class="bg-blue-600 text-white px-6 py-2 rounded  hover:bg-white  transition-all duration-300 hover:text-blue-600 cursor-pointer" >
+            View All →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="flex flex-col lg:flex-row lg:space-x-6">
+      
+      <!-- Card 3 -->
+      <div class="relative h-80 overflow-hidden w-full lg:w-[60%] mb-6 lg:mb-0">
+        <img src="./imgs/banner3.png" alt="Fashion Banner" class="w-full h-full object-cover">
+        <div class="absolute inset-0 flex flex-col justify-center items-start px-6 sm:px-10 text-left">
+          <h2 class="text-xl sm:text-2xl font-bold text-white mb-4">
+            Fashion Month <br> Ready in Capital <br> Shop
+          </h2>
+          <p class="text-white text-sm mb-6">
+            Lorem ipsum dolor sit amet consectetur adipiscing elit dolor
+          </p>
+          <button class="bg-blue-600 text-white px-6 py-2 rounded  hover:bg-white transition-all duration-300  hover:text-blue-600 cursor-pointer">
+            View All →
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="relative h-80 overflow-hidden w-full lg:flex-1">
+        <img src="./imgs/banner4.png" alt="Fashion Banner" class="w-full h-full object-cover">
+        <div class="absolute inset-0 flex flex-col justify-center items-start px-6 sm:px-10 text-left">
+          <h2 class="text-xl sm:text-2xl font-bold text-white mb-4">
+            Fashion Month <br> Ready in Capital <br> Shop
+          </h2>
+          <p class="text-white text-sm mb-6">
+            Lorem ipsum dolor sit amet consectetur adipiscing elit dolor
+          </p>
+          <button class="bg-blue-600 text-white px-6 py-2 rounded  hover:bg-white   transition-all duration-300 hover:text-blue-600 cursor-pointer">
+            View All →
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!------------------------New Arrivals---------------->
+<section class="px-5 py-10">
+  <div class="max-w-7xl mx-auto">
+    <div class="w-full flex flex-col justify-center items-center gap-2 mb-10">
+      <h1 class="font-bold text-xl">New Arrivals</h1>
+      <p>Summer Collection New Modern Design</p>
+    </div>
+
+    <div class="relative w-full overflow-hidden">
+      <div id="carousel2" class="flex transition-transform duration-500">
+
+        <div class="min-w-full shadow-md sm:min-w-1/2 md:min-w-1/3 lg:min-w-1/4 p-2">
+          <div class="relative  group overflow-hidden cursor-pointer">
+            <div class="relative">
+              <img
+                src="./imgs/1g.png"
+                class="w-full h-full object-cover transition-opacity duration-500 group-hover:opacity-0"
+                alt="Ridley High Waist Front"
+              />
+
+              <img
+                src="./imgs/1g2.png"
+                class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                alt="Ridley High Waist Back"
+              />
+
+              <div
+                class="absolute top-3 right-3 w-12 h-12 flex items-center justify-center rounded-full bg-white text-orange-600 font-bold text-sm transition-colors duration-500 group-hover:bg-orange-600 group-hover:text-white"
+              >
+                33%
+              </div>
+
+              <div
+                class="absolute inset-0 flex flex-col items-start justify-start pb-4 opacity-0 translate-y-3 transition-all duration-500 group-hover:opacity-100 group-hover:translate-x-5 pointer-events-none group-hover:pointer-events-auto z-20"
+              >
+                <div class="flex flex-col gap-2 bg-transparent rounded-full p-2">
+                  <button
+                    aria-label="Add to cart"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M6 6h15l-1.4 7.2a2 2 0 0 1-2 1.6H9.4a2 2 0 0 1-2-1.6L5 3H2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="10" cy="20" r="1" />
+                      <circle cx="18" cy="20" r="1" />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Add to wishlist"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M20.8 8.6a5 5 0 0 0-7.1 0L12 10.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-4.1z"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Quick view"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Share"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M16 6l-4-4-4 4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M12 2v14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="p-3 flex flex-col items-center text-center">
+              <h3 class="font-bold text-gray-800 text-base mb-1">
+                Ridley High Waist
+              </h3>
+              <div class="flex text-yellow-500 mb-2">
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current text-gray-300"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+              </div>
+              <div class="text-lg font-bold">
+                <span class="text-red-600">$208.00</span>
+                <span class="text-gray-400 line-through font-normal text-sm"
+                  >$265.00</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="min-w-full shadow-md sm:min-w-1/2 md:min-w-1/3 lg:min-w-1/4 p-2">
+          <div class="relative  group overflow-hidden cursor-pointer">
+            <div class="relative">
+              <img
+                src="./imgs/2b.png"
+                class="w-full h-full object-cover transition-opacity duration-500 group-hover:opacity-0"
+                alt="Blush Beanie Front"
+              />
+
+              <img
+                src="./imgs/2b2.png"
+                class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                alt="Blush Beanie Back"
+              />
+
+              <div
+                class="absolute top-3 right-3 w-12 h-12 flex items-center justify-center rounded-full bg-white text-orange-600 font-bold text-sm transition-colors duration-500 group-hover:bg-orange-600 group-hover:text-white"
+              >
+                90%
+              </div>
+
+              <div
+                class="absolute inset-0 flex flex-col items-start justify-start pb-4 opacity-0 translate-y-3 transition-all duration-500 group-hover:opacity-100 group-hover:translate-x-5 pointer-events-none group-hover:pointer-events-auto z-20"
+              >
+                <div class="flex flex-col gap-2 bg-transparent rounded-full p-2">
+                  <button
+                    aria-label="Add to cart"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M6 6h15l-1.4 7.2a2 2 0 0 1-2 1.6H9.4a2 2 0 0 1-2-1.6L5 3H2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="10" cy="20" r="1" />
+                      <circle cx="18" cy="20" r="1" />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Add to wishlist"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M20.8 8.6a5 5 0 0 0-7.1 0L12 10.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-4.1z"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Quick view"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Share"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M16 6l-4-4-4 4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M12 2v14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="p-3 flex flex-col items-center text-center">
+              <h3 class="font-bold text-gray-800 text-base mb-1">
+                Blush Beanie
+              </h3>
+              <div class="flex text-yellow-500 mb-2">
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current text-gray-300"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+              </div>
+              <div class="text-lg font-bold">
+                <span class="text-red-600">$67.00</span>
+                <span class="text-gray-400 line-through font-normal text-sm"
+                  >$105.00</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="min-w-full shadow-md sm:min-w-1/2 md:min-w-1/3 lg:min-w-1/4 p-2">
+          <div class="relative  group overflow-hidden cursor-pointer">
+            <div class="relative">
+              <img
+                src="./imgs/3g.png"
+                class="w-full h-full object-cover transition-opacity duration-500 group-hover:opacity-0"
+                alt="Mercury Tee Front"
+              />
+
+              <img
+                src="./imgs/3g2.png"
+                class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                alt="Mercury Tee Back"
+              />
+
+              <div
+                class="absolute top-3 right-3 w-12 h-12 flex items-center justify-center rounded-full bg-white text-orange-600 font-bold text-sm transition-colors duration-500 group-hover:bg-orange-600 group-hover:text-white"
+              >
+                40%
+              </div>
+
+              <div
+                class="absolute inset-0 flex flex-col items-start justify-start pb-4 opacity-0 translate-y-3 transition-all duration-500 group-hover:opacity-100 group-hover:translate-x-5 pointer-events-none group-hover:pointer-events-auto z-20"
+              >
+                <div class="flex flex-col gap-2 bg-transparent rounded-full p-2">
+                  <button
+                    aria-label="Add to cart"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M6 6h15l-1.4 7.2a2 2 0 0 1-2 1.6H9.4a2 2 0 0 1-2-1.6L5 3H2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="10" cy="20" r="1" />
+                      <circle cx="18" cy="20" r="1" />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Add to wishlist"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M20.8 8.6a5 5 0 0 0-7.1 0L12 10.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-4.1z"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Quick view"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Share"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M16 6l-4-4-4 4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M12 2v14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="p-3 flex flex-col items-center text-center">
+              <h3 class="font-bold text-gray-800 text-base mb-1">
+                Mercury Tee
+              </h3>
+              <div class="flex text-yellow-500 mb-2">
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current text-gray-300"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+              </div>
+              <div class="text-lg font-bold">
+                <span class="text-red-600">$48.00</span>
+                <span class="text-gray-400 line-through font-normal text-sm"
+                  >$55.00</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="min-w-full shadow-md sm:min-w-1/2 md:min-w-1/3 lg:min-w-1/4 p-2">
+          <div class="relative  group overflow-hidden cursor-pointer">
+            <div class="relative">
+              <img
+                src="./imgs/4g.png"
+                class="w-full h-full object-cover transition-opacity duration-500 group-hover:opacity-0"
+                alt="La Bohème Rose Gold Front"
+              />
+
+              <img
+                src="./imgs/4g2.png"
+                class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                alt="La Bohème Rose Gold Back"
+              />
+
+              <div
+                class="absolute top-3 right-3 w-12 h-12 flex items-center justify-center rounded-full bg-white text-orange-600 font-bold text-sm transition-colors duration-500 group-hover:bg-orange-600 group-hover:text-white"
+              >
+                40%
+              </div>
+
+              <div
+                class="absolute inset-0 flex flex-col items-start justify-start pb-4 opacity-0 translate-y-3 transition-all duration-500 group-hover:opacity-100 group-hover:translate-x-5 pointer-events-none group-hover:pointer-events-auto z-20"
+              >
+                <div class="flex flex-col gap-2 bg-transparent rounded-full p-2">
+                  <button
+                    aria-label="Add to cart"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M6 6h15l-1.4 7.2a2 2 0 0 1-2 1.6H9.4a2 2 0 0 1-2-1.6L5 3H2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="10" cy="20" r="1" />
+                      <circle cx="18" cy="20" r="1" />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Add to wishlist"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M20.8 8.6a5 5 0 0 0-7.1 0L12 10.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-4.1z"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Quick view"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Share"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M16 6l-4-4-4 4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M12 2v14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="p-3 flex flex-col items-center text-center">
+              <h3 class="font-bold text-gray-800 text-base mb-1">
+                La Bohème Rose Gold
+              </h3>
+              <div class="flex text-yellow-500 mb-2">
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current text-gray-300"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+              </div>
+              <div class="text-lg font-bold">
+                <span class="text-red-600">$48.00</span>
+                <span class="text-gray-400 line-through font-normal text-sm"
+                  >$78.00</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="min-w-full shadow-md  sm:min-w-1/2 md:min-w-1/3 lg:min-w-1/4 p-2">
+          <div class="relative  group overflow-hidden cursor-pointer">
+            <div class="relative">
+              <img
+                src="./imgs/5b.png"
+                class="w-full h-full object-cover transition-opacity duration-500 group-hover:opacity-0"
+                alt="Generic Roadside Front"
+              />
+
+              <img
+                src="./imgs/5b2.png"
+                class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                alt="Generic Roadside Back"
+              />
+
+              <div
+                class="absolute top-3 right-3 w-12 h-12 flex items-center justify-center rounded-full bg-white text-orange-600 font-bold text-sm transition-colors duration-500 group-hover:bg-orange-600 group-hover:text-white"
+              >
+                33%
+              </div>
+
+              <div
+                class="absolute inset-0 flex flex-col items-start justify-start pb-4 opacity-0 translate-y-3 transition-all duration-500 group-hover:opacity-100 group-hover:translate-x-5 pointer-events-none group-hover:pointer-events-auto z-20"
+              >
+                <div class="flex flex-col gap-2 bg-transparent rounded-full p-2">
+                  <button
+                    aria-label="Add to cart"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M6 6h15l-1.4 7.2a2 2 0 0 1-2 1.6H9.4a2 2 0 0 1-2-1.6L5 3H2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="10" cy="20" r="1" />
+                      <circle cx="18" cy="20" r="1" />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Add to wishlist"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M20.8 8.6a5 5 0 0 0-7.1 0L12 10.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-4.1z"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Quick view"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+
+                  <button
+                    aria-label="Share"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform bg-white shadow cursor-pointer"
+                  >
+                    <svg
+                      class="w-5 h-5 text-gray-700"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <path
+                        d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M16 6l-4-4-4 4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M12 2v14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="p-3 flex flex-col items-center text-center">
+              <h3 class="font-bold text-gray-800 text-base mb-1">
+                Generic Roadside
+              </h3>
+              <div class="flex text-yellow-500 mb-2">
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+                <svg
+                  class="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.33L22 9.4l-5 4.87 1.18 6.88L12 18.25l-6.18 3.01L7 14.27 2 9.4l6.91-1.07L12 2z"
+                  />
+                </svg>
+              </div>
+              <div class="text-lg font-bold">
+                <span class="text-red-600">$50.00</span>
+                <span class="text-gray-400 line-through font-normal text-sm"
+                  >$75.00</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button
+        id="prevs2"
+        aria-label="Previous slide"
+        class="absolute top-1/2 left-2 -translate-y-1/2 bg-white/50 text-gray-400 rounded-full w-10 h-10 flex items-center justify-center shadow hover:bg-gray-200 transition-opacity disabled:opacity-50 cursor-pointer"
+      >
+        &#10094;
+      </button>
+
+      <button
+        id="nexts2"
+        aria-label="Next slide"
+        class="absolute top-1/2 right-2 -translate-y-1/2 bg-white/50 text-gray-400 rounded-full w-10 h-10 flex items-center justify-center shadow hover:bg-gray-200 transition-opacity disabled:opacity-50 cursor-pointer"
+      >
+        &#10095;
+      </button>
+    </div>
+  </div>
+</section>
+
+<!--------------------------Responsive Carousel---------------->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const carousel = document.getElementById('carousel2');
+    const prevButton = document.getElementById('prevs2');
+    const nextButton = document.getElementById('nexts2');
+    const slides = carousel.querySelectorAll('div[class*="min-w-"]');
+    const totalSlides = slides.length;
+    
+    // Auto-slide interval in milliseconds (e.g., 3000ms = 3 seconds)
+    const AUTO_SLIDE_INTERVAL = 4000; 
+
+    let currentIndex = 0; // Current index of the visible set of slides
+    let slidesPerView = 1; // Default for mobile
+    let autoSlideTimer; // Variable to hold the interval timer
+
+    // Function to calculate how many slides are visible based on screen size
+    function calculateSlidesPerView() {
+      const width = window.innerWidth;
+      if (width >= 1024) {
+        return 4; // lg:min-w-1/4
+      } else if (width >= 768) {
+        return 3; // md:min-w-1/3
+      } else if (width >= 640) {
+        return 2; // sm:min-w-1/2
+      } else {
+        return 1; // min-w-full
+      }
+    }
+
+    // Function to update the carousel position with wrapping logic
+    function updateCarousel() {
+      slidesPerView = calculateSlidesPerView();
+      
+      // Calculate the total number of scrollable 'pages' or steps
+      const maxScrollableIndex = Math.max(0, totalSlides - slidesPerView);
+      
+      // Handle loop:
+      if (currentIndex > maxScrollableIndex) {
+        currentIndex = 0; // Wrap to the first item
+      } 
+      if (currentIndex < 0) {
+        currentIndex = maxScrollableIndex; // Wrap to the last possible item
+      }
+
+      // Calculate the percentage to shift the carousel
+      const slideWidthPercentage = 100 / slidesPerView;
+      const offset = currentIndex * slideWidthPercentage;
+      
+      carousel.style.transform = `translateX(-${offset}%)`;
+      
+      // Ensure buttons are not disabled for a looping carousel
+      prevButton.disabled = false;
+      nextButton.disabled = false;
+    }
+
+    // Function to start the automatic sliding
+    function startAutoSlide() {
+      // Clear any existing timer before starting a new one
+      clearInterval(autoSlideTimer); 
+      
+      autoSlideTimer = setInterval(() => {
+        // Increment the index and update the carousel
+        currentIndex += 1;
+        updateCarousel();
+      }, AUTO_SLIDE_INTERVAL);
+    }
+
+    // Function to stop the automatic sliding (e.g., when a user interacts)
+    function stopAutoSlide() {
+      clearInterval(autoSlideTimer);
+    }
+    
+    // --- Event Listeners and Initialization ---
+
+    // Manual navigation logic
+    prevButton.addEventListener('click', () => {
+      stopAutoSlide(); // Stop auto-slide on user interaction
+      currentIndex -= 1;
+      updateCarousel();
+      startAutoSlide(); // Restart auto-slide after a short delay (optional)
+    });
+
+    nextButton.addEventListener('click', () => {
+      stopAutoSlide(); // Stop auto-slide on user interaction
+      currentIndex += 1;
+      updateCarousel();
+      startAutoSlide(); // Restart auto-slide after a short delay (optional)
+    });
+    
+    // Optional: Stop sliding when the mouse is over the carousel
+    carousel.closest('.relative.w-full.overflow-hidden').addEventListener('mouseenter', stopAutoSlide);
+    carousel.closest('.relative.w-full.overflow-hidden').addEventListener('mouseleave', startAutoSlide);
+
+
+    // Handle window resize to re-calculate and re-position
+    window.addEventListener('resize', () => {
+        stopAutoSlide(); // Stop before adjusting
+        currentIndex = 0; 
+        updateCarousel();
+        startAutoSlide(); // Restart after adjusting
+    });
+
+    // Initial load calls
+    updateCarousel();
+    startAutoSlide(); // Start the carousel animation
+  });
+</script>
+
+
+<!---------------------------------Blogs-------------------------->
+<section class="px-5 py-10 pt-0">
+  <div class="max-w-7xl mx-auto">
+    <!-- Section Heading -->
+    <div class="w-full flex flex-col justify-center items-center gap-2 mb-10">
+      <h1 class="font-bold text-xl">From Our Blog</h1>
+      <p class="text-gray-500">Summer Collection New Modern Design</p>
+    </div>
+
+    <!-- Blog Cards -->
+    <div class="grid grid-cols-1  md:grid-cols-3 gap-6">
+      
+      <!-- Card 1 -->
+      <div class="bg-white rounded-md shadow-lg overflow-hidden">
+        <img src="./imgs/blog1.jpg" alt="Blog Image" class="w-full h-60 object-cover">
+        <div class="p-5 text-center">
+          <p class="text-sm text-gray-400 mb-2">25 Feb, 2021 - 0 Comments</p>
+          <h2 class="font-semibold text-lg mb-3">Aliquam hendrerit mi metus</h2>
+          <a href="#" class="text-xs text-black hover:underline hover:text-blue-600">Read More</a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-white rounded-md shadow-lg overflow-hidden">
+        <img src="./imgs/blog2.jpg" alt="Blog Image" class="w-full h-60 object-cover">
+        <div class="p-5 text-center">
+          <p class="text-sm text-gray-400 mb-2">25 Feb, 2021 - 0 Comments</p>
+          <h2 class="font-semibold text-lg mb-3">Aliquam hendrerit mi metus</h2>
+          <a href="#" class="text-xs text-black hover:underline  hover:text-blue-600">Read More</a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-white rounded-md shadow-lg overflow-hidden">
+        <img src="./imgs/blog3.jpg" alt="Blog Image" class="w-full h-60 object-cover">
+        <div class="p-5 text-center">
+          <p class="text-sm text-gray-400 mb-2">25 Feb, 2021 - 0 Comments</p>
+          <h2 class="font-semibold text-lg mb-3">Aliquam hendrerit mi metus</h2>
+          <a href="#" class="text-xs text-black hover:underline  hover:text-blue-600">Read More</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-----------------------------------Brands----------------------->
+<section class="px-5 py-10 pt-0">
+  <div class="max-w-7xl p-3 mx-auto border border-gray-200 flex flex-wrap justify-center gap-6 md:gap-14">
+    
+    <div class="w-1/3 sm:w-1/4 md:w-auto flex justify-center">
+      <img src="./imgs/brand1.png" alt="" class="opacity-40 hover:opacity-100 hover:scale-110 transition-all duration-300 max-w-[120px] sm:max-w-[140px] md:max-w-[160px] cursor-pointer">
+    </div>
+    <div class="w-1/3 sm:w-1/4 md:w-auto flex justify-center">
+      <img src="./imgs/brand2.png" alt="" class="opacity-40 hover:opacity-100 hover:scale-110 transition-all duration-300 max-w-[120px] sm:max-w-[140px] md:max-w-[160px] cursor-pointer">
+    </div>
+    <div class="w-1/3 sm:w-1/4 md:w-auto flex justify-center">
+      <img src="./imgs/brand3.png" alt="" class="opacity-40 hover:opacity-100 hover:scale-110 transition-all duration-300 max-w-[120px] sm:max-w-[140px] md:max-w-[160px] cursor-pointer">
+    </div>
+    <div class="w-1/3 sm:w-1/4 md:w-auto flex justify-center">
+      <img src="./imgs/brand4.png" alt="" class="opacity-40 hover:opacity-100 hover:scale-110 transition-all duration-300 max-w-[120px] sm:max-w-[140px] md:max-w-[160px] cursor-pointer">
+    </div>
+    <div class="w-1/3 sm:w-1/4 md:w-auto flex justify-center">
+      <img src="./imgs/brand5.png" alt="" class="opacity-40 hover:opacity-100 hover:scale-110 transition-all duration-300 max-w-[120px] sm:max-w-[140px] md:max-w-[160px] cursor-pointer">
+    </div>
+    <div class="w-1/3 sm:w-1/4 md:w-auto flex justify-center">
+      <img src="./imgs/brand1.png" alt="" class="opacity-40 hover:opacity-100 hover:scale-110 transition-all duration-300 max-w-[120px] sm:max-w-[140px] md:max-w-[160px] cursor-pointer">
+    </div>
+  </div>
+</section>
+
+
+
+
+<section>
+  <div
+    class="relative w-full h-[550px]
+           bg-[url('./imgs/single-campaign.png')] 
+           bg-cover bg-center 
+           bg-fixed" 
+  >
+    <div class="absolute inset-0 flex  items-center">
+      <div class="max-w-7xl mx-auto px-4 w-full flex flex-col gap-4 items-center">
+        <h2 class="text-white text-lg sm:text-2xl md:text-3xl font-semibold tracking-widest">New Season Sale</h2>
+        <h1 class="text-white text-3xl sm:text-4xl md:text-6xl font-bold mt-2">40% OFF</h1>
+
+        <!-- small horizontal line -->
+        <hr class="w-10 border-t-2 border-white mt-2">
+
+        <!-- button just below heading -->
+        <button class="bg-blue-600 text-white px-4 sm:px-6 py-2 rounded hover:bg-white transition-all duration-300 hover:text-blue-600 cursor-pointer mt-4">
+          Shop Now →
+        </button>                
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="px-5 py-10 pt-10">
+  <div class="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    
+    <!-- USP Item 1 -->
+    <div class="flex gap-4 items-center text-center p-5 bg-white rounded-md  hover:shadow-lg transition">
+      <i class="fas fa-truck text-4xl text-black-500 mb-3"></i>
+      <div class="flex flex-col pb-4">
+      <h4 class="font-semibold mb-1">FREE DELIVERY</h4>
+      <p class="text-gray-600 text-sm">From $59.99</p>
+      </div>
+    </div>
+
+    <!-- USP Item 2 -->
+    <div class="flex gap-4 items-center text-center p-5 bg-white rounded-md  hover:shadow-lg transition">
+      <i class="fas fa-headset text-4xl text-black-500 mb-3"></i>
+      <div class="flex flex-col  pb-4">
+      <h4 class="font-semibold mb-1">SUPPORT 24/7</h4>
+      <p class="text-gray-600 text-sm">Online 24 hours</p>
+      </div>
+
+    </div>
+
+    <!-- USP Item 3 -->
+    <div class="flex gap-4 items-center text-center p-5 bg-white rounded-md hover:shadow-lg transition">
+      <i class="fas fa-rotate-left text-4xl text-black-500 mb-3"></i>
+      <div class="flex flex-col  pb-4">
+      <h4 class="font-semibold mb-1">30 DAYS RETURN</h4>
+      <p class="text-gray-600 text-sm">Simply return it within 30 days</p>
+      </div>
+    </div>
+
+    <!-- USP Item 4 -->
+    <div class="flex gap-4 items-center text-center p-5 bg-white rounded-md  hover:shadow-lg transition">
+      <i class="fas fa-credit-card text-4xl text-black-500 mb-3"></i>
+      <div class="flex flex-col  pb-4">
+      <h4 class="font-semibold mb-1">PAYMENT METHOD</h4>
+      <p class="text-gray-600 text-sm">Secure Payment</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="px-5 py-10 bg-black">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 2xl:">
+
+    <!-- Signup Column -->
+    <div class="flex flex-col bg-black p-6 rounded-md shadow-md">
+      <h2 class="text-2xl sm:text-[27px] text-white font-semibold mb-3">
+        Get our emails for info on new items,<br> sales and more.
+      </h2>
+      <p class="text-gray-400 mb-5">We'll email you a voucher worth $10 off your first order over $50.</p>
+
+      <form class="flex flex-col sm:flex-row gap-3 mb-5">
+        <input type="email" placeholder="Enter your email address" required
+               class="flex-1 p-3 text-white bg-gray-800 border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <button type="submit" class="bg-blue-500 text-white px-5 py-3 rounded-md hover:bg-blue-600 transition">
+          Subscribe
+        </button>
+      </form>
+
+      <p class="text-xs text-gray-500">
+        By subscribing you agree to our 
+        <a href="#" class="underline hover:text-blue-400">Terms & Conditions</a> and 
+        <a href="#" class="underline hover:text-blue-400">Privacy & Cookies Policy</a>.
+      </p>
+    </div>
+
+<!-- Help Column -->
+<div class="flex flex-col bg-black p-6 rounded-md shadow-md">
+  <h2 class="text-2xl text-white sm:text-[27px] font-semibold mb-3">Need help?</h2>
+  <p class="text-white text-3xl font-semibold mb-1">(+90) 123 456 78 90</p>
+  <p class="text-gray-500 mb-5">We are available 8:00am – 7:00pm</p>
+
+  <!-- App Icons -->
+  <div class="flex gap-4  mb-5">
+    <a href="#" class="inline-flex items-center justify-center bg-white rounded-md px-3 py-1 hover:bg-gray-200 transition">
+      <i class="fab fa-apple text-2xl p-1.5 text-black"></i>
+      <span class="ml-2 text-black font-medium">App Store</span>
+    </a>
+    <a href="#" class="inline-flex items-center justify-center bg-white rounded-md px-3 py-1 hover:bg-gray-200 transition">
+      <i class="fab fa-google-play text-2xl text-black"></i>
+      <span class="ml-2 text-black font-medium">Google Play</span>
+    </a>
+  </div>
+
+  <p class="text-gray-600 text-xs">
+    <strong>Shopping Apps:</strong> Try our View in Your Room feature, manage registries and save payment info.
+  </p>
+</div>
+
+
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+<footer class="border-t border-light-border pt-10 pb-5">
+  <div class="max-w-7xl mx-auto px-5"> 
+
+    <div class="flex flex-wrap lg:justify-between pb-10">
+
+      <!-- Logo / Info Column -->
+      <div class="w-full md:w-5/12 lg:w-4/12 mb-8 md:mb-0">
+        <div class="text-logo font-bold text-dark-gray-text mb-5">LOGO</div>
+        <p class="text-sm text-primary-text leading-relaxed mb-4">
+          Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis in termapol.
+        </p>
+        <div class="text-sm text-dark-gray-text contact-info">
+          <span class="text-primary-text">(+800) 1234 5678 90</span> · <span class="text-primary-text">info@example.com</span>
+        </div>
+      </div>
+
+      <!-- Links Column -->
+      <div class="w-full md:w-7/12 lg:w-7/12 flex flex-wrap justify-between gap-y-8 gap-x-6">
+
+        <div class="w-1/2 sm:w-1/5">
+          <h4 class="text-sm font-bold text-dark-gray-text uppercase mb-4">Information</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-sm text-primary-text hover:text-dark-gray-text">About Us</a></li>
+            <li><a href="#" class="text-sm text-primary-text hover:text-dark-gray-text">Privacy Policy</a></li>
+            <li><a href="#" class="text-sm text-primary-text hover:text-dark-gray-text">Returns Policy</a></li>
+            <li><a href="#" class="text-sm text-primary-text hover:text-dark-gray-text">Shipping Policy</a></li>
+            <li><a href="#" class="text-sm text-primary-text hover:text-dark-gray-text">Dropshipping</a></li>
+          </ul>
+        </div>
+
+        <div class="w-1/2 sm:w-1/5">
+          <h4 class="text-sm font-bold text-dark-gray-text uppercase mb-4">Account</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-sm text-primary-text hover:text-dark-gray-text">Dashboard</a></li>
+            <li><a href="#" class="text-sm text-primary-text hover:text-dark-gray-text">My Orders</a></li>
+            <li><a href="#" class="text-sm text-primary-text hover:text-dark-gray-text">My Wishlist</a></li>
+            <li><a href="#" class="text-sm text-primary-text hover:text-dark-gray-text">Account details</a></li>
+            <li><a href="#" class="text-sm text-primary-text hover:text-dark-gray-text">Track My Orders</a></li>
+          </ul>
+        </div>
+
+        <div class="w-1/2 sm:w-1/5">
+          <h4 class="text-sm font-bold text-dark-gray-text uppercase mb-4">Shop</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-sm text-primary-text hover:text-dark-gray-text">Affiliate</a></li>
+            <li><a href="#" class="text-sm text-primary-text hover:text-dark-gray-text">Bestsellers</a></li>
+            <li><a href="#" class="text-sm text-primary-text hover:text-dark-gray-text">Discount</a></li>
+            <li><a href="#" class="text-sm text-primary-text hover:text-dark-gray-text">Latest Products</a></li>
+            <li><a href="#" class="text-sm text-primary-text hover:text-dark-gray-text">Sale Products</a></li>
+          </ul>
+        </div>
+
+        <div class="w-1/2 sm:w-1/5">
+          <h4 class="text-sm font-bold text-dark-gray-text uppercase mb-4">Categories</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-sm text-primary-text hover:text-dark-gray-text">Women</a></li>
+            <li><a href="#" class="text-sm text-primary-text hover:text-dark-gray-text">Men</a></li>
+            <li><a href="#" class="text-sm text-primary-text hover:text-dark-gray-text">Bags</a></li>
+            <li><a href="#" class="text-sm text-primary-text hover:text-dark-gray-text">Outerwear</a></li>
+            <li><a href="#" class="text-sm text-primary-text hover:text-dark-gray-text">Shoes</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+
+    <hr class="w-screen border border-gray-100 mb-5 relative left-1/2 -translate-x-1/2">
+
+
+
+<div class="flex flex-col xl:flex-row justify-between items-center text-xs text-primary-text gap-4 px-0 py-2">
+
+  <!-- Copyright -->
+  <div class="order-1 flex-shrink-0 text-center xl:text-left">
+    Copyright 2022 O E-Commerce Theme. All right reserved. Powered By Sinan Sancaktar
+  </div>
+
+  <!-- Payment Methods -->
+  <div class="order-2 flex flex-shrink-0 items-center justify-center">
+    <div class="flex flex-wrap justify-center gap-1">
+      <a href="#" class="flex items-center justify-center w-10 h-10 bg-white rounded shadow hover:bg-gray-100 transition">
+        <i class="fab fa-cc-paypal text-2xl text-blue-600"></i>
+      </a>
+      <a href="#" class="flex items-center justify-center w-10 h-10 bg-white rounded shadow hover:bg-gray-100 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="30" viewBox="0 0 48 30">
+          <rect width="48" height="30" rx="4" fill="white"/>
+          <circle cx="18" cy="15" r="10" fill="#eb001b"/>
+          <circle cx="30" cy="15" r="10" fill="#ff5f00" fill-opacity="0.9"/>
+        </svg>
+      </a>
+      <a href="#" class="flex items-center justify-center w-10 h-10 bg-white rounded shadow hover:bg-gray-100 transition">
+        <i class="fab fa-cc-visa text-2xl text-blue-700"></i>
+      </a>
+      <a href="#" class="flex items-center justify-center w-10 h-10 bg-white rounded shadow hover:bg-gray-100 transition">
+        <i class="fab fa-google-pay text-2xl text-black"></i>
+      </a>
+      <a href="#" class="flex items-center justify-center w-10 h-10 bg-white rounded shadow hover:bg-gray-100 transition">
+        <i class="fab fa-apple-pay text-2xl text-black"></i>
+      </a>
+      <a href="#" class="flex items-center justify-center w-10 h-10 bg-white rounded shadow hover:bg-gray-100 transition">
+        <i class="fab fa-amazon-pay text-2xl text-black"></i>
+      </a>
+      <a href="#" class="flex items-center justify-center w-16 h-10 bg-white rounded shadow hover:bg-gray-100 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="70" height="50" viewBox="0 0 70 50">
+          <rect width="70" height="50" rx="6" fill="white"/>
+          <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle"
+                font-size="14" fill="#6772e5" font-family="Arial, sans-serif" font-weight="bold">
+            Stripe
+          </text>
+        </svg>
+      </a>
+      <a href="#" class="flex items-center justify-center w-16 h-10 bg-white rounded shadow hover:bg-gray-100 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="70" height="50" viewBox="0 0 70 50">
+          <rect width="70" height="50" rx="6" fill="white"/>
+          <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle"
+                font-size="14" fill="#0abf53" font-family="Arial, sans-serif" font-weight="bold">
+            Iyzico
+          </text>
+        </svg>
+      </a>
+      <a href="#" class="flex items-center justify-center w-16 h-10 bg-white rounded shadow hover:bg-gray-100 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="70" height="50" viewBox="0 0 70 50">
+          <rect width="70" height="50" rx="6" fill="white"/>
+          <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle"
+                font-size="14" fill="#00baf2" font-family="Arial, sans-serif" font-weight="bold">
+            Paytm
+          </text>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Policies -->
+  <div class="order-3 space-x-4 flex-shrink-0 whitespace-nowrap">
+    <a href="#" class="hover:text-dark-gray-text">Privacy Policy</a>
+    <a href="#" class="hover:text-dark-gray-text">Terms and Conditions</a>
+    <a href="#" class="hover:text-dark-gray-text">Returns Policy</a>
+  </div>
+</div>
+
+
+
+
+
+  </div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ✅ Separate JS file -->
+<script src="./index.js"></script>
+</body>
+</html>
